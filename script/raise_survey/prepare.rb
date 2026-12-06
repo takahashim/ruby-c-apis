@@ -7,17 +7,17 @@
 #   ruby prepare.rb                     # releases.txt, linux + macos
 #   ruby prepare.rb --every             # every stable release >= 3.3, plus HEAD
 #   ruby prepare.rb --releases 3.4.9,4.0.9
-#   ruby prepare.rb --configs linux-x86_64:ubuntu-24.04,macos-arm64:macos-14
+#   ruby prepare.rb --configs linux-x86_64:ubuntu-24.04,macos-arm64:macos-15
 #
 # The output is a JSON object suitable for fromJSON() in a workflow matrix:
-#   {"include":[{"release":"3.4.9","config":"macos-arm64","os":"macos-14"}, ...]}
+#   {"include":[{"release":"3.4.9","config":"macos-arm64","os":"macos-15"}, ...]}
 
 require "json"
 require "optparse"
 require_relative "fetch"
 
 ROOT = File.expand_path(__dir__)
-DEFAULT_CONFIGS = "linux-x86_64:ubuntu-24.04,macos-arm64:macos-14"
+DEFAULT_CONFIGS = "linux-x86_64:ubuntu-24.04,macos-arm64:macos-15"
 
 options = { every: false, head: false, releases: nil, configs: DEFAULT_CONFIGS,
             file: File.join(ROOT, "releases.txt") }
